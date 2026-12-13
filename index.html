@@ -79,8 +79,8 @@ const mc=[
  [24,"下个星期我就要搬家了，我今天给搬家公司打了一个电话，没想到搬家那么贵。我现在住在四层，新家在十层，搬一个箱子要50块钱。看着我那30多个箱子，我想今天晚上我就在家给朋友们打电话吧。","他可能会怎么搬家？",["自己搬家","请朋友帮忙","找搬家公司"],1,"B · 请朋友帮忙","He plans to call his friends because professional moving is expensive."]
 ];
 function makeSelect(id,opts){return `<select id="${id}"><option value="">Select</option>${opts.map(x=>`<option value="${x}">${x}</option>`).join("")}</select>`}
-document.getElementById("matchItems").innerHTML=matches.map(([n,q])=>`<div class="item" data-q="${n}"><div class="prompt"><b>${n}.</b> ${q}</div>${makeSelect("q"+n,["A","B","C","D","E","F"])}<div class="answer" id="a"+n></div></div>`).join("");
-document.getElementById("fillItems").innerHTML=fills.map(([n,q])=>`<div class="item" data-q="${n}"><div class="prompt"><b>${n}.</b> ${q}</div>${makeSelect("q"+n,["A","B","C","D","E","F"])}<div class="answer" id="a"+n></div></div>`).join("");
+document.getElementById("matchItems").innerHTML=matches.map(([n,q])=>`<div class="item" data-q="${n}"><div class="prompt"><b>${n}.</b> ${q}</div>${makeSelect("q"+n,["A","B","C","D","E","F"])}<div class="answer" id="a${n}"></div></div>`).join("");
+document.getElementById("fillItems").innerHTML=fills.map(([n,q])=>`<div class="item" data-q="${n}"><div class="prompt"><b>${n}.</b> ${q}</div>${makeSelect("q"+n,["A","B","C","D","E","F"])}<div class="answer" id="a${n}"></div></div>`).join("");
 document.getElementById("mcItems").innerHTML=mc.map(([n,pass,question,opts,ans,correct,why])=>`<div class="item" data-q="${n}"><p>${n===23?"23–24.":n+"."} ${pass}</p><b>★ ${question}</b><div class="choices">${opts.map((o,i)=>`<label class="choice"><input type="radio" name="q${n}" value="${i}"> ${"ABC"[i]}　${o}</label>`).join("")}</div><div class="answer" id="a${n}"></div></div>`).join("");
 const writings=[
  [25,"银行（　　）","kǎ","卡","银行卡"],
@@ -105,7 +105,7 @@ function grade(){
   if(ok)score++;
   const box=document.getElementById("a"+n);
   box.className="answer show "+(ok?"correct":"incorrect");
-  box.innerHTML=`<b>${ok?"Correct ✓":"Not quite ✗"}</b> · Answer: <b>${expected[1]}</b><br>${expected[2]}${given?`<br>Your answer: ${given}`:"<br>No answer submitted."}`;
+  box.innerHTML=`<b>${ok?"Correct ✓":"Not quite ✗"}</b> · Answer: <b>${expected[1]}</b><br>${expected[2]}${given?`<br>Your answer: ${(+n>=21&&+n<=24)?"ABC"[+given]:given}`:"<br>No answer submitted."}`;
  }
  graded=true;
  document.getElementById("scoreArea").innerHTML=`<p class="result">Your score</p><div class="score">${score} / ${total}</div><p>${score===total?"Excellent work!":score>=12?"Good effort. Review the questions you missed.":"Keep practising. Check the explanations and try again."}</p>`;
