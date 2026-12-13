@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinese Reading & Writing Practice</title>
+<style>
+:root{--blue:#2457a6;--blue2:#eaf1ff;--ink:#202938;--muted:#667085;--line:#d9e0ea;--green:#16794b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:17px/1.65 Arial,"Noto Sans SC",sans-serif}
+header{background:#173d78;color:#fff;padding:25px 18px;text-align:center}header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#dce8ff}
+main{max-width:920px;margin:22px auto;padding:0 14px 50px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;padding:13px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+button,.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;cursor:pointer}button.secondary{background:#edf2f8;color:#243247;border:1px solid var(--line)}button:hover{filter:brightness(.96)}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 2px 8px #15294b0a}
+h2{font-size:21px;color:#173d78;margin:0 0 5px}h3{font-size:17px;margin:18px 0 8px}.sub{color:var(--muted);margin:0 0 14px}.directions{font-weight:600;margin:12px 0}.option-bank{background:#f6f8fc;border-radius:10px;padding:13px 15px;margin:12px 0}.option-bank p{margin:3px 0}.item{padding:13px 0;border-bottom:1px solid #edf0f4}.item:last-child{border-bottom:0}.prompt{font-size:18px}.choices{display:flex;gap:10px;flex-wrap:wrap;margin:9px 0}.choice{display:flex;gap:7px;align-items:center;background:#f8faff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+select,input[type=text]{font:inherit;border:1px solid #b9c5d5;border-radius:7px;padding:7px 10px;background:#fff;max-width:100%}select{min-width:105px}.answer{display:none;margin-top:8px;padding:8px 11px;border-radius:8px;background:#f1f8f4;color:#145c3b}.answer.show{display:block}.correct{border-left:4px solid var(--green)}.incorrect{border-left:4px solid var(--red)}.pinyin{color:#a04b16;font-size:.88em}.hide-pinyin .pinyin{display:none}.muted{color:var(--muted);font-size:14px}.result{font-size:18px;font-weight:700}.score{font-size:24px;color:var(--blue);font-weight:800}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.writing-input{width:145px;text-align:center;font-size:20px}.inline-input{width:115px}.note{font-size:14px;color:var(--muted)}
+@media(max-width:600px){body{font-size:16px}section{padding:16px}.prompt{font-size:17px}.toolbar{align-items:flex-start}.toolbar label{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>二、阅读 Reading · 三、书写 Writing</h1><p>Interactive Chinese Practice · Questions 11–27</p></header>
+<main>
+<div class="toolbar">
+  <label><input id="pinyinToggle" type="checkbox" checked> Show pinyin</label>
+  <div class="actions" style="margin:0"><button class="secondary" onclick="toggleAllAnswers()">Show / hide answer key</button><button class="secondary" onclick="resetWork()">Reset answers</button></div>
+</div>
+
+<section id="part1">
+<h2>第一部分 Part I · 匹配句子</h2><p class="sub">Questions 11–15: Match the sentences. Choose A–F.</p>
+<div class="option-bank">
+<p><b>A</b>　我很喜欢这里的环境。</p><p><b>B</b>　好，我马上让小王去买。</p><p><b>C</b>　那我去外面再看一会儿书。</p><p><b>D</b>　对，我看电视看到两点多才休息。</p><p><b>E</b>　当然。我们先坐公交车，然后换地铁。</p><p><b>F</b>　周五到下周一不上班，可以休息休息。</p>
+</div>
+<div id="matchItems"></div>
+</section>
+
+<section id="part2">
+<h2>第二部分 Part II · 选词填空</h2><p class="sub">Questions 16–20: Choose the correct answer to fill in each blank.</p>
+<div class="option-bank"><b>Word bank</b><p>A 需要　 B 冰箱　 C 听说　 D 花园　 E 鞋　 F 卫生间</p></div>
+<div id="fillItems"></div>
+</section>
+
+<section id="part3">
+<h2>第三部分 Part III · 选择正确答案</h2><p class="sub">Questions 21–24: Choose the correct answer for each question.</p>
+<div class="item"><p><b>Example</b>　您是来参加今天会议的吗？您来早了一点儿，现在才八点半。您先进来坐吧。</p><p>★ 会议最可能几点开始？　<span class="muted">A 8:00　 B 8:30　 C 9:00 ✓</span></p></div>
+<div id="mcItems"></div>
+</section>
+
+<section id="writing">
+<h2>三、书写 Writing · 根据拼音写汉字</h2><p class="sub">Questions 25–27: Write the Chinese character(s) for each Pinyin.</p>
+<div class="item"><p><b>Example</b>　咱们一会儿（打）车回家吧。 <span class="pinyin">dǎ</span></p></div>
+<div id="writeItems"></div>
+</section>
+
+<section id="results">
+<h2>提交与答案</h2><p class="sub">Submit your work to see your score, correct answers, and feedback.</p>
+<button onclick="grade()">Submit answers</button>
+<div id="scoreArea" aria-live="polite"></div>
+<div class="actions"><button class="secondary" onclick="toggleAllAnswers()">Show / hide all correct answers</button></div>
+</section>
+</main>
+<script>
+const matches=[
+ [11,"公司里没有白纸了。","B","好，我马上让小王去买。"],
+ [12,"这几天大家都忙坏了。","F","周五到下周一不上班，可以休息休息。"],
+ [13,"我要睡觉了，你关一下灯吧。","C","那我去外面再看一会儿书。"],
+ [14,"你觉得咱们搬到这个小区怎么样？","A","我很喜欢这里的环境。"],
+ [15,"你看起来有点儿累，是不是昨天睡得很晚？","D","对，我看电视看到两点多才休息。"]
+];
+const fills=[
+ [16,"（　　）你护照丢了，找到了吗？","C","听说"],
+ [17,"那边有一个（　　），咱们去走走吧。","D","花园"],
+ [18,"我家离公司太远了，我（　　）换个近点儿的小区。","A","需要"],
+ [19,"A：（　　）在哪儿？你知道吗？<br>B：知道，在二层，你从这儿上去就能看到。","F","卫生间"],
+ [20,"A：妈妈，我回来了，现在又热又渴。<br>B：我买了冰激凌，在（　　）里，你自己去拿。","B","冰箱"]
+];
+const mc=[
+ [21,"我们小区的环境挺好的，里面还有一个花园，很多人吃完晚饭后都会去那里走一走，休息休息。","那个小区：",["不能休息","环境不错","旁边有个花园"],1,"B · 环境不错","The passage describes the neighbourhood positively: its environment is good."],
+ [22,"下周就要搬新家了，咱们明天去打扫一下吧。还要再买几个纸箱，你看，这些东西都需要放在箱子里。","他们明天要做什么？",["搬家","拿箱子","打扫新家"],2,"C · 打扫新家","They plan to clean the new home tomorrow."],
+ [23,"下个星期我就要搬家了，我今天给搬家公司打了一个电话，没想到搬家那么贵。我现在住在四层，新家在十层，搬一个箱子要50块钱。看着我那30多个箱子，我想今天晚上我就在家给朋友们打电话吧。","他的新家在几层？",["一层","四层","十层"],2,"C · 十层","The text says the new home is on the tenth floor."],
+ [24,"下个星期我就要搬家了，我今天给搬家公司打了一个电话，没想到搬家那么贵。我现在住在四层，新家在十层，搬一个箱子要50块钱。看着我那30多个箱子，我想今天晚上我就在家给朋友们打电话吧。","他可能会怎么搬家？",["自己搬家","请朋友帮忙","找搬家公司"],1,"B · 请朋友帮忙","He plans to call his friends because professional moving is expensive."]
+];
+function makeSelect(id,opts){return `<select id="${id}"><option value="">Select</option>${opts.map(x=>`<option value="${x}">${x}</option>`).join("")}</select>`}
+document.getElementById("matchItems").innerHTML=matches.map(([n,q])=>`<div class="item" data-q="${n}"><div class="prompt"><b>${n}.</b> ${q}</div>${makeSelect("q"+n,["A","B","C","D","E","F"])}<div class="answer" id="a"+n></div></div>`).join("");
+document.getElementById("fillItems").innerHTML=fills.map(([n,q])=>`<div class="item" data-q="${n}"><div class="prompt"><b>${n}.</b> ${q}</div>${makeSelect("q"+n,["A","B","C","D","E","F"])}<div class="answer" id="a"+n></div></div>`).join("");
+document.getElementById("mcItems").innerHTML=mc.map(([n,pass,question,opts,ans,correct,why])=>`<div class="item" data-q="${n}"><p>${n===23?"23–24.":n+"."} ${pass}</p><b>★ ${question}</b><div class="choices">${opts.map((o,i)=>`<label class="choice"><input type="radio" name="q${n}" value="${i}"> ${"ABC"[i]}　${o}</label>`).join("")}</div><div class="answer" id="a${n}"></div></div>`).join("");
+const writings=[
+ [25,"银行（　　）","kǎ","卡","银行卡"],
+ [26,"家里的（　　）坏了，你去买个新的吧。","dēng","灯","灯"],
+ [27,"我家住在三（　　），302号。","céng","层","层"]
+];
+document.getElementById("writeItems").innerHTML=writings.map(([n,q,p,a,full])=>`<div class="item" data-q="${n}"><p class="prompt"><b>${n}.</b> ${q}</p><p class="pinyin">Pinyin: ${p}</p><input class="writing-input" id="q${n}" type="text" autocomplete="off" placeholder="汉字" aria-label="Answer ${n}"><div class="answer" id="a${n}"></div></div>`).join("");
+document.getElementById("pinyinToggle").addEventListener("change",e=>document.body.classList.toggle("hide-pinyin",!e.target.checked));
+let graded=false;
+function grade(){
+ let score=0,total=17;
+ const corrects={};
+ matches.forEach(([n,q,a,full])=>corrects[n]=[a,full,"Choose the sentence that logically responds to the prompt."]);
+ fills.forEach(([n,q,a,full])=>corrects[n]=[a,full,"Choose the word that completes the sentence naturally."]);
+ mc.forEach(([n,p,q,o,ans,full,why])=>corrects[n]=[""+ans,full,why]);
+ writings.forEach(([n,q,p,a,full])=>corrects[n]=[a,full,"The required Chinese character(s) are shown above."]);
+ for(const [n,expected] of Object.entries(corrects)){
+  let given="";
+  if(+n>=21&&+n<=24){const el=document.querySelector(`input[name="q${n}"]:checked`);given=el?el.value:"";}
+  else given=document.getElementById("q"+n).value.trim();
+  const ok= +n>=21&&+n<=24 ? given===expected[0] : given.toLowerCase()===expected[0].toLowerCase();
+  if(ok)score++;
+  const box=document.getElementById("a"+n);
+  box.className="answer show "+(ok?"correct":"incorrect");
+  box.innerHTML=`<b>${ok?"Correct ✓":"Not quite ✗"}</b> · Answer: <b>${expected[1]}</b><br>${expected[2]}${given?`<br>Your answer: ${given}`:"<br>No answer submitted."}`;
+ }
+ graded=true;
+ document.getElementById("scoreArea").innerHTML=`<p class="result">Your score</p><div class="score">${score} / ${total}</div><p>${score===total?"Excellent work!":score>=12?"Good effort. Review the questions you missed.":"Keep practising. Check the explanations and try again."}</p>`;
+ document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function toggleAllAnswers(){document.querySelectorAll(".answer").forEach(x=>x.classList.toggle("show"))}
+function resetWork(){
+ document.querySelectorAll('select').forEach(x=>x.value="");
+ document.querySelectorAll('input[type=text]').forEach(x=>x.value="");
+ document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);
+ document.querySelectorAll(".answer").forEach(x=>{x.className="answer";x.innerHTML=""});
+ document.getElementById("scoreArea").innerHTML="";graded=false;
+}
+</script>
+</body></html>
